@@ -2,9 +2,9 @@
 
 Updated November 18, 2026.
 
-We have added six steel production routes and three retrofit options to the Della_1019 Ref case. The main connections are in place, including electricity, hydrogen, raw materials, steel demand, and CO₂. The next step is to replace the test inputs with Korean data.
+We added six steel production routes and three retrofit options to the Della_1019 Ref case. The main connections are in place, including electricity, hydrogen, raw materials, steel demand, and CO₂. The 2021 case now uses a plant inventory to set provincial starting capacities.
 
-**We ran a local TDR version through all seven Myopic periods, and every period reported `OPTIMAL`.** The full-resolution Ref_IS case also loads successfully, but we have not solved it. The industrial parameters are still placeholders, so the results should not yet be used as a Korea steel assessment.
+**The original synthetic TDR version reported `OPTIMAL` in all seven Myopic periods.** The steel demand and process coefficients still use test assumptions. The original TDR results predate the 2021 capacity update.
 
 ## What we added
 
@@ -12,16 +12,39 @@ We started from the existing Ref case and kept its power-system inputs. Ref_IS u
 
 All six routes can be built once they become available:
 
-| Steel route | First available year | Starting capacity per region in 2021 | Can also be retrofitted from |
+| Steel route | First available year | Total starting capacity in 2021 (Mt/year) | Can also be retrofitted from |
 | --- | --- | --- | --- |
-| BF–BOF | 2021 | 0.5 t/h | — |
+| BF–BOF | 2021 | 53.000 | — |
 | BF–BOF–CCS | 2030 | Zero | BF–BOF |
-| NG–DRI–EAF | 2021 | 0.25 t/h | — |
+| NG–DRI–EAF | 2021 | Zero | — |
 | NG–DRI–EAF–CCS | 2030 | Zero | NG–DRI–EAF |
 | H₂–DRI–EAF | 2021 | Zero | NG–DRI–EAF |
-| Scrap–EAF | 2021 | 0.25 t/h | — |
+| Scrap–EAF | 2021 | 26.355 | — |
 
-These starting capacities and dates are test assumptions. In particular, the NG–DRI–EAF starting capacity does not represent confirmed Korean capacity. We also allow the H₂ route from 2021 for this template. Both assumptions need review during parameterization.
+The first years in the table are model assumptions, including availability of new H₂ builds from 2021. In the starting stock, the inventory has positive capacity for BF–BOF and conventional EAF only.
+
+### 2021 starting capacity by province
+
+The [plant inventory](auxiliary/template/steel_capacity_2021.csv) records each site's annual crude steel capacity, model region, process route, evidence category, and source location. `reported_2021` identifies a figure for 2021. Proxy rows use near-year filings or nameplate ratings from the operator and the collected September 2025 Global Iron and Steel Tracker (GEM) for plants operating by 2021.
+
+| Province | Model region | BF–BOF (Mt/year) | Conventional EAF (Mt/year) |
+| --- | --- | ---: | ---: |
+| Busan | `PUS` | 0 | 2.630 |
+| Incheon | `INC` | 0 | 7.000 |
+| South Chungcheong | `CNA` | 12.600 | 4.400 |
+| North Jeolla | `JNB` | 0 | 2.100 |
+| South Jeolla | `JNA` | 22.999 | 0.500 |
+| North Gyeongsang | `GNB` | 17.401 | 6.260 |
+| South Gyeongsang | `GNA` | 0 | 3.465 |
+| **Total** | | **53.000** | **26.355** |
+
+The generator sums annual tonnes by province and route, divides by 8,760 hours, and writes `instance_data[*].edges.crudesteel_edge.existing_capacity` in `assets/assets_2021/steel_*.json`. The conversion uses annual rated capacity directly and adds no utilisation factor. The existing `scrap_eaf` route also represents stainless and specialty EAF steelmaking. This mapping leaves feedstock coefficients to later calibration. Provinces and routes without inventory entries have zero modeled starting stock. Those zeroes express the current coverage of the model input.
+
+The 16 identified plants total 79.355 Mt/year. The difference of 2.245 Mt/year from the national estimate remains unallocated. [OECD Steel Outlook 2025, Table 2.1](https://www.oecd.org/en/publications/oecd-steel-outlook-2025_28b61a5e-en/full-report/growing-global-steel-excess-capacity-threatens-the-viability-of-the-global-steel-industry_2516ebff.html)
+
+POSCO's three proxy rows total 42.06 Mt/year. The company reported 40.68 Mt/year for its two domestic sites and all routes together in 2021, so the breakdown across sites and routes still needs review. [POSCO 2021 Form 20-F, Capacity Utilization Rates](https://www.sec.gov/Archives/edgar/data/889132/000119312522125360/d271339d20f.htm)
+
+Capacity at Hyundai Steel's Dangjin EAF after the 2020 suspension of its thin-strip line also needs confirmation. The inventory omits rolling or tube-only works, retired units, and units beginning operation after 2021.
 
 The retrofit connections are:
 
@@ -51,12 +74,12 @@ This handover covers steel and the connections it needs. Heat-sector integration
 
 ## What still needs data
 
-The values to update are collected in [auxiliary/template/config.json](auxiliary/template/config.json). They are marked `SYNTHETIC_PLACEHOLDER_NOT_KOREA_CALIBRATION`.
+The remaining test assumptions carry the label `SYNTHETIC_PLACEHOLDER_NOT_KOREA_CALIBRATION`. [Template configuration](auxiliary/template/config.json)
 
 | Item | What is there now | What we need next |
 | --- | --- | --- |
 | Steel demand | 10,000 t/year per region in every period | Demand by region and period. |
-| Starting capacity | The route capacities shown above, repeated across regions | Actual capacities, ages, and retirement assumptions. |
+| Starting capacity | 2021 regional sums from the plant inventory | Replace historical proxies and fill remaining site coverage. Add ages and retirement assumptions. |
 | Scrap | 85,000 t/year nationally, converted to an hourly cap | An agreed allowance and, later, a decision on a flexible annual limit. |
 | Material prices | Iron ore: 100 per t; scrap: 300 per t | Korean prices and an agreed currency year. |
 | Process inputs and emissions | Test material, energy, and CO₂ coefficients | Route-specific coefficients and capture quantities. |
@@ -130,7 +153,7 @@ Ref_IS/
     .runtime/                  generated locally; ignored by Git
 ```
 
-For permanent parameter changes, edit `auxiliary/template/config.json`. Then run:
+For starting steel capacity, edit `auxiliary/template/steel_capacity_2021.csv`. Other parameter changes go in `auxiliary/template/config.json`. Then run:
 
 ```text
 python -B Ref_IS/auxiliary/template/build_template.py
@@ -141,7 +164,7 @@ julia --startup-file=no Ref_IS/auxiliary/check_load.jl
 
 The generator reads the sibling `Ref/` baseline and the prepared rc1 source. It updates the model inputs and custom assets. It leaves this README, the setup scripts, the ZIP, and the dependency files alone.
 
-The generator will stop if it would overwrite a manually edited generated file. Keeping permanent changes in the configuration makes regeneration easier. More detailed regional or time variation may require extending the generator. It normalizes text line endings so Windows and Linux checkouts can reproduce the same inputs; this does not change model values.
+The generator will stop if it would overwrite a manually edited generated file. It records the starting-capacity CSV hash in the manifest and normalizes text line endings for Windows and Linux checkouts.
 
 ## What we have tested
 
