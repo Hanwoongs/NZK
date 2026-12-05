@@ -46,7 +46,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_SEL",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -102,7 +102,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_PUS",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -158,7 +158,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_TAE",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -214,7 +214,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_INC",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -270,7 +270,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_KWJ",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -326,7 +326,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_USN",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -382,7 +382,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_SJG",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -438,7 +438,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_GGI",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -494,7 +494,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_GWN",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -550,7 +550,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_CNA",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -606,7 +606,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_CNB",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -662,7 +662,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_DJJ",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -718,7 +718,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_JNB",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -774,7 +774,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_JNA",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -830,7 +830,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_GNB",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -886,7 +886,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_GNA",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {
@@ -942,7 +942,7 @@
           "edges": {
             "crudesteel_edge": {
               "end_vertex": "crudesteel_JEJ",
-              "existing_capacity": 0.25,
+              "existing_capacity": 0.0,
               "can_retrofit": true
             },
             "elec_edge": {

@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import json
+import math
 import build_template as build
 
 HERE = Path(__file__).resolve().parent
@@ -31,6 +32,8 @@ def main():
     for commodity in ("Electricity", "Hydrogen", "IronOre", "SteelScrap", "CrudeSteel"):
         assert timedata["HoursPerTimeStep"][commodity] == 1
         assert timedata["HoursPerSubperiod"][commodity] == 8760
+    steel_hours_per_year = timedata["HoursPerSubperiod"]["CrudeSteel"]
+    capacity_by_route_region = build.read_steel_capacity(HERE / CFG["steel_capacity_2021_file"], CFG)
     for path in (BASE / "assets").rglob("*"):
         if path.is_file():
             assert build.baseline_bytes(path) == (CASE / path.relative_to(BASE)).read_bytes()
@@ -76,9 +79,12 @@ def main():
                             cap = group["global_data"]["edges"]["crudesteel_edge"]
                             assert cap["can_expand"]
                             assert all(cap["constraints"].get(c) for c in ("CapacityConstraint", "MinFlowConstraint", "RampingLimitConstraint"))
-                            assert instance["edges"]["crudesteel_edge"]["existing_capacity"] >= 0
-                            if year != 2021:
-                                assert instance["edges"]["crudesteel_edge"]["existing_capacity"] == 0
+                            route = aid.removeprefix("steel_").rsplit("_", 1)[0]
+                            capacity_t_per_h = instance["edges"]["crudesteel_edge"]["existing_capacity"]
+                            expected_annual = capacity_by_route_region.get((route, instance["location"]), 0) if year == 2021 else 0
+                            assert math.isclose(capacity_t_per_h * steel_hours_per_year, expected_annual), (
+                                f"Starting capacity mismatch in {year} for {aid}"
+                            )
         retrofit_ids = []
         for aid, (instance, group, filename) in assets.items():
             for option in instance.get("retrofit_options", []):

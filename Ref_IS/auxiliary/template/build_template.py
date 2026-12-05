@@ -1,11 +1,13 @@
 """Build Ref_IS without changing Ref or the selected MacroEnergy package.
 
-All added economic and process values are declared synthetic placeholders.
+Starting steel capacity comes from a plant inventory. Other added economic and
+process values are declared synthetic placeholders.
 Only files owned by the previous generated manifest may be replaced or removed.
 """
 from pathlib import Path
 import argparse
 import copy
+import csv
 import hashlib
 import json
 
@@ -27,6 +29,26 @@ def sha(data):
 
 def asset_id(key, region):
     return f"steel_{key}_{region}"
+
+def read_steel_capacity(path, cfg):
+    """Aggregate annual crude steel capacity by model route and province."""
+    totals = {}
+    seen = set()
+    starting_routes = {tech["key"] for tech in cfg["technologies"] if tech["first_year"] <= 2021}
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        rows = csv.DictReader(source)
+        for row in rows:
+            route, region = row["route"], row["region"]
+            plant_route = (row["plant_id"], route)
+            capacity = int(row["capacity_t_per_year"])
+            if (route not in starting_routes or region not in cfg["regions"] or capacity <= 0
+                    or not row["plant_id"] or plant_route in seen):
+                raise ValueError(f"Invalid or duplicate starting capacity in {path}:{rows.line_num}")
+            seen.add(plant_route)
+            totals[route, region] = totals.get((route, region), 0) + capacity
+    if not totals:
+        raise ValueError(f"No starting steel capacities in {path}")
+    return totals
 
 def edge(commodity, node, incoming=True):
     return {"commodity": commodity, "unidirectional": True, "has_capacity": False,
@@ -61,7 +83,7 @@ def custom_sources(source):
         files[f"user_additions/assets/{custom}.jl"] = (header + text).encode("utf-8")
     return files
 
-def steel_group(tech, year, cfg):
+def steel_group(tech, year, cfg, starting_capacity_t_per_h):
     key = tech["key"]
     active_targets = {t["key"] for t in cfg["technologies"] if t["first_year"] <= year}
     retrofit_specs = [r for r in tech.get("retrofits", []) if r["target"] in active_targets]
@@ -76,7 +98,7 @@ def steel_group(tech, year, cfg):
     instances = []
     for region in cfg["regions"]:
         output = {"end_vertex": f"crudesteel_{region}",
-                  "existing_capacity": tech["existing_capacity_2021_t_per_h"] if year == 2021 else 0.0,
+                  "existing_capacity": starting_capacity_t_per_h.get((key, region), 0.0),
                   "can_retrofit": bool(retrofit_specs)}
         edges = {"crudesteel_edge": output,
                  "elec_edge": edge("Electricity", f"elec_{region}"),
@@ -132,7 +154,7 @@ def plan_files(cfg):
     source = (parent / cfg["source_root"]).resolve()
     files = {}
     for directory in ["assets", "system", "settings"]:
-        for path in sorted((baseline / directory).rglob("*")):
+        for path in sorted((baseline / directory).rglob("*"), key=lambda p: p.as_posix().casefold()):
             if path.is_file():
                 files[path.relative_to(baseline).as_posix()] = baseline_bytes(path)
     for name in ["system_data.json"]:
@@ -152,6 +174,12 @@ def plan_files(cfg):
         time_data["HoursPerTimeStep"][commodity] = 1
         time_data["HoursPerSubperiod"][commodity] = 8760
     files["system/time_data.json"] = encoded(time_data)
+    capacity_path = HERE / cfg["steel_capacity_2021_file"]
+    steel_hours_per_year = time_data["HoursPerSubperiod"]["CrudeSteel"]
+    starting_capacity_t_per_h = {
+        key: annual_capacity / steel_hours_per_year
+        for key, annual_capacity in read_steel_capacity(capacity_path, cfg).items()
+    }
     inventory = []
     for year in cfg["years"]:
         nodes = read_json(baseline / f"system/nodes_{year}.json")
@@ -172,7 +200,7 @@ def plan_files(cfg):
             # Retrofit templates must load before their source assets in rc1.
             suffix = "_retrofit_option" if tech["key"] in ("bfbof_ccs", "ng_dri_eaf_ccs", "h2_dri_eaf") else ""
             filename = f"assets/assets_{year}/steel_{tech['key']}{suffix}.json"
-            group = steel_group(tech, year, cfg)
+            group = steel_group(tech, year, cfg, starting_capacity_t_per_h if year == 2021 else {})
             files[filename] = encoded({"steel_" + tech["key"]: [group]})
             inventory.extend({"year": year, "id": item["id"], "type": tech["type"], "file": filename,
                               "retrofit_targets": [r["template_id"] for r in item.get("retrofit_options", [])]}
@@ -181,8 +209,12 @@ def plan_files(cfg):
     files.update(custom_sources(source))
     provenance = {"baseline": cfg["baseline_case"], "source": cfg["source_root"], "parameter_status": cfg["parameter_status"],
         "configuration_sha256": sha((HERE / "config.json").read_bytes()),
+        "steel_capacity_2021_sha256": sha(baseline_bytes(capacity_path)),
         "baseline_hashes": baseline_hashes,
-        "source_hashes": {p.relative_to(source).as_posix(): sha(p.read_bytes()) for p in sorted((source / "src").rglob("*.jl"))},
+        "source_hashes": {
+            p.relative_to(source).as_posix(): sha(p.read_bytes())
+            for p in sorted((source / "src").rglob("*.jl"), key=lambda p: p.as_posix().casefold())
+        },
         "steel_inventory": inventory, "generated_files": {path: sha(data) for path, data in files.items()}}
     return files, provenance
 

@@ -31,6 +31,7 @@
     "JEJ"
   ],
   "parameter_status": "SYNTHETIC_PLACEHOLDER_NOT_KOREA_CALIBRATION",
+  "steel_capacity_2021_file": "steel_capacity_2021.csv",
   "annual_steel_demand_per_region_t": 10000.0,
   "annual_national_scrap_limit_t": 85000.0,
   "ironore_price_per_t": 100.0,
@@ -53,7 +54,6 @@
       "key": "bfbof",
       "type": "BFBOFSteel",
       "first_year": 2021,
-      "existing_capacity_2021_t_per_h": 0.5,
       "investment_cost": 5000000.0,
       "fixed_om_cost": 100000.0,
       "transforms": {
@@ -76,7 +76,6 @@
       "key": "bfbof_ccs",
       "type": "BFBOFSteel_CCS",
       "first_year": 2030,
-      "existing_capacity_2021_t_per_h": 0.0,
       "investment_cost": 7000000.0,
       "fixed_om_cost": 140000.0,
       "transforms": {
@@ -94,7 +93,6 @@
       "key": "ng_dri_eaf",
       "type": "DirectReductionElectricArcFurnace",
       "first_year": 2021,
-      "existing_capacity_2021_t_per_h": 0.25,
       "investment_cost": 5500000.0,
       "fixed_om_cost": 110000.0,
       "transforms": {
@@ -119,7 +117,6 @@
       "key": "ng_dri_eaf_ccs",
       "type": "DirectReductionElectricArcFurnaceCCS",
       "first_year": 2030,
-      "existing_capacity_2021_t_per_h": 0.0,
       "investment_cost": 7000000.0,
       "fixed_om_cost": 140000.0,
       "transforms": {
@@ -134,7 +131,6 @@
       "key": "h2_dri_eaf",
       "type": "DirectReductionElectricArcFurnace",
       "first_year": 2021,
-      "existing_capacity_2021_t_per_h": 0.0,
       "investment_cost": 6000000.0,
       "fixed_om_cost": 120000.0,
       "transforms": {
@@ -149,7 +145,6 @@
       "key": "scrap_eaf",
       "type": "ElectricArcFurnace",
       "first_year": 2021,
-      "existing_capacity_2021_t_per_h": 0.25,
       "investment_cost": 3000000.0,
       "fixed_om_cost": 60000.0,
       "transforms": {
