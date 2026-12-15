@@ -1,0 +1,259 @@
+{
+  "case": "Ref_IS",
+  "reference_year": 2021,
+  "hourly_steps": 8760,
+  "original_first_period_length_years": 5,
+  "capacity_source": "auxiliary/validation/calibration_2021/steel_capacity_2021.csv",
+  "annual_benchmarks_archive": "Steel_MACRO_English.zip",
+  "production_input_source_member": "00_MACRO_Input/allocation_2021.csv",
+  "national_production_benchmark_t": {
+    "Crude": 70419000.0,
+    "BOF": 48028000.0,
+    "EAF": 22391000.0
+  },
+  "regional_allocation_method": "Retain verified regional and process subtotals as lower bounds; use spare nameplate capacity as a proxy for the regional distribution of unobserved production, minimizing deviations where regional crude floors require an adjustment. Enter regional crude totals as minimum supply constraints. Process totals are not separate optimization constraints.",
+  "scrap_supply_proxy_t_per_year": 28296000.0,
+  "scrap_supply_source": "IS-BIR-READ-2023",
+  "scrap_scope": "Reported national scrap use is used as a provisional supply cap; the original uniform hourly cap formulation is retained.",
+  "national_steel_electricity_benchmark_MWh": 26000000.0,
+  "other_inputs": "Downloaded assumptions for conversion factors, emissions, costs, and power-sector inputs.",
+  "regional_inputs": [
+    {
+      "region": "SEL",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "PUS",
+      "annual_model_target_t": 2425597.182862,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 2425597.182862
+      },
+      "observed_subtotals_t": {
+        "Crude": 1872000.0,
+        "EAF": 1872000.0
+      },
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 2630000.0
+      }
+    },
+    {
+      "region": "TAE",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "INC",
+      "annual_model_target_t": 5999689.541485,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 5999689.541485
+      },
+      "observed_subtotals_t": {
+        "Crude": 2966000.0,
+        "EAF": 2966000.0
+      },
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 7000000.0
+      }
+    },
+    {
+      "region": "KWJ",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "USN",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "SJG",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "GGI",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "GWN",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "CNA",
+      "annual_model_target_t": 16105597.302164,
+      "allocation_by_route_t": {
+        "BOF": 12052612.385935,
+        "EAF": 4052984.916229
+      },
+      "observed_subtotals_t": {
+        "Crude": 14960000.0,
+        "BOF": 11905000.0,
+        "EAF": 3055000.0
+      },
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 12600000.0,
+        "EAF": 4400000.0
+      }
+    },
+    {
+      "region": "CNB",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "DJJ",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    },
+    {
+      "region": "JNB",
+      "annual_model_target_t": 1569556.873116,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 1569556.873116
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 2100000.0
+      }
+    },
+    {
+      "region": "JNA",
+      "annual_model_target_t": 21643000.0,
+      "allocation_by_route_t": {
+        "BOF": 21143000.0,
+        "EAF": 500000.0
+      },
+      "observed_subtotals_t": {
+        "Crude": 21643000.0
+      },
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 22999000.0,
+        "EAF": 500000.0
+      }
+    },
+    {
+      "region": "GNB",
+      "annual_model_target_t": 20072884.022562,
+      "allocation_by_route_t": {
+        "BOF": 14832387.614065,
+        "EAF": 5240496.408497
+      },
+      "observed_subtotals_t": {
+        "Crude": 18803000.0,
+        "EAF": 2147000.0
+      },
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 17401000.0,
+        "EAF": 6260000.0
+      }
+    },
+    {
+      "region": "GNA",
+      "annual_model_target_t": 2602675.077811,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 2602675.077811
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 3464665.0
+      }
+    },
+    {
+      "region": "JEJ",
+      "annual_model_target_t": 0.0,
+      "allocation_by_route_t": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      },
+      "observed_subtotals_t": {},
+      "input_nameplate_by_route_t_per_year": {
+        "BOF": 0.0,
+        "EAF": 0.0
+      }
+    }
+  ],
+  "regional_observation_snapshot": "auxiliary/validation/calibration_2021/allocation_2021.csv"
+}
