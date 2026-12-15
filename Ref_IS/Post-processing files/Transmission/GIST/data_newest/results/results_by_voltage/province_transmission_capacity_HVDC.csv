@@ -1,0 +1,3 @@
+﻿volt_class,region_1,region_2,total_rate_a_mva,total_rate_b_mva,total_rate_c_mva,number_of_lines
+HVDC,경기도,충청남도,3000.0,3300.0,3750.0,1
+HVDC,전라남도,제주특별자치도,900.0,990.0,1125.0,3

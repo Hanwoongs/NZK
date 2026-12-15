@@ -1,0 +1,1 @@
+﻿from_bus,to_bus,id,name,r_pu,x_pu,b_pu,g_from_pu,b_from_pu,g_to_pu,b_to_pu,rate_a_mva,rate_b_mva,rate_c_mva,length_km,in_service,cable_km,from_region,to_region,from_volt_class,to_volt_class,volt_class,line_name_prefix,is_hvdc

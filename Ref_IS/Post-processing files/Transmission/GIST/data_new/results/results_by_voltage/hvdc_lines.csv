@@ -1,0 +1,5 @@
+﻿from_bus,to_bus,id,name,r_pu,x_pu,b_pu,g_from_pu,b_from_pu,g_to_pu,b_to_pu,rate_a_mva,rate_b_mva,rate_c_mva,length_km,in_service,cable_km,from_region,to_region,from_volt_class,to_volt_class,volt_class,line_name_prefix,is_hvdc
+40894,40905,1,HVDC_제주-본토_해남#1,0.001,0.01,0.0,0.0,0.0,0.0,0.0,300.0,330.0,375.0,92.5,1,0.0,제주특별자치도,전라남도,154kV,154kV,HVDC,HVDC,True
+40895,40906,1,HVDC_제주-본토_진도#2,0.001,0.01,0.0,0.0,0.0,0.0,0.0,400.0,440.0,500.0,106.8,1,0.0,제주특별자치도,전라남도,154kV,154kV,HVDC,HVDC,True
+40908,40907,1,HVDC_제주-본토_완도#3,0.001,0.01,0.0,0.0,0.0,0.0,0.0,200.0,220.0,250.0,95.9,1,0.0,제주특별자치도,전라남도,154kV,154kV,HVDC,HVDC,True
+20089,20079,1,HVDC_북당진-고덕,0.001,0.01,0.0,0.0,0.0,0.0,0.0,3000.0,3300.0,3750.0,25.6,1,0.0,경기도,충청남도,345kV,345kV,HVDC,HVDC,True

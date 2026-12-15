@@ -508,7 +508,7 @@
         {
           "id": "co2_storage_offshore_KR",
           "constraints": {
-            "CO2StorageConstraint": true
+            "CO2StorageConstraint": false
           },
           "rhs_policy": {
             "CO2StorageConstraint": 4753600
