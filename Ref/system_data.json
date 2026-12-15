@@ -18,6 +18,8 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
             }
         },
         {
@@ -38,6 +40,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 25000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 1500
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 500
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 26100
+                    }
+                }
             }
         },
         {
@@ -58,6 +106,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 25000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 5000
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 5000
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 28900
+                    }
+                }
             }
         },
         {
@@ -78,6 +172,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 30000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 7500
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 10000
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 31700
+                    }
+                }
             }
         },
         {
@@ -98,6 +238,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 30000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 10000
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 15000
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 35200
+                    }
+                }
             }
         },
         {
@@ -118,6 +304,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 35000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 10000
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 15000
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 39400
+                    }
+                }
             }
         },
         {
@@ -138,6 +370,52 @@
             },
             "time_data": {
                 "path": "system/time_data.json"
+            },
+            "constraints": {
+                "MaxNewCapacityConstraint": {
+                    "national_solar": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "solar"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 35000
+                    },
+                    "national_onshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "onshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 10000
+                    },
+                    "national_offshorewind": {
+                        "select": {
+                            "asset_type": "VRE",
+                            "all": [
+                                "offshorewind"
+                            ]
+                        },
+                        "edge": "edge",
+                        "value": 15000
+                    }
+                },
+                "MaxCapacityConstraint": {
+                    "national_nuclear": {
+                        "select": {
+                            "asset_type": "ThermalPower",
+                            "all": [
+                                "nuclear"
+                            ]
+                        },
+                        "edge": "elec_edge",
+                        "value": 43600
+                    }
+                }
             }
         }
     ],
