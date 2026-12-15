@@ -45,7 +45,7 @@ VRE,GGI_offshore_wind,GGI,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRU
 VRE,GWN_offshore_wind,GWN,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_GWN,0.06,3887237.78,57918.93,0,5000,,FALSE,0,system/availability.csv,GWN_offwind-dc
 VRE,CNB_offshore_wind,CNB,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_CNB,0.06,3887237.78,57918.93,0,0,,FALSE,0,system/availability.csv,CNB_offwind-dc
 VRE,CNA_offshore_wind,CNA,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_CNA,0.06,3887237.78,57918.93,0,15000,,FALSE,0,system/availability.csv,CNA_offwind-dc
-VRE,JNB_offshore_wind,JNB,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_JNB,0.06,3887237.78,57918.93,0,5000,,FALSE,0,system/availability.csv,JNB_offwind-dc
+VRE,JNB_offshore_wind,JNB,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_JNB,0.06,3887237.78,57918.93,0,5000,,FALSE,0,system/availability.csv,JNB_offwind-ac
 VRE,JNA_offshore_wind,JNA,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_JNA,0.06,3887237.78,57918.93,0,20000,,FALSE,0,system/availability.csv,JNA_offwind-dc
 VRE,GNB_offshore_wind,GNB,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_GNB,0.06,3887237.78,57918.93,0,10000,,FALSE,0,system/availability.csv,GNB_offwind-dc
 VRE,GNA_offshore_wind,GNA,OffshoreWind,Electricity,TRUE,TRUE,TRUE,TRUE,30,30,TRUE,TRUE,Electricity,elec_GNA,0.06,3887237.78,57918.93,0,15000,,FALSE,0,system/availability.csv,GNA_offwind-dc
